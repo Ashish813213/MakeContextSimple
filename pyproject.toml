@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "makecontextsimple"
+version = "0.1.2"
+description = "Convert documents to semantic HTML optimized for LLM context - reduces token congestion"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Ashish Sharma", email = "ashishsharma12549@gmail.com" }
+]
+keywords = ["llm", "html", "converter", "context", "documents", "ai", "rag", "tokens"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Markup :: HTML",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+]
+
+[project.optional-dependencies]
+pdf = [
+    "pdfplumber>=0.10.0",
+    "pdfminer.six>=20221105",
+]
+docx = [
+    "python-docx>=1.0.0",
+]
+pptx = [
+    "python-pptx>=0.6.21",
+]
+xlsx = [
+    "openpyxl>=3.1.0",
+]
+image = [
+    "Pillow>=10.0.0",
+]
+all = [
+    "makecontextsimple[pdf,docx,pptx,xlsx,image]",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "build>=1.0.0",
+    "twine>=5.0.0",
+]
+
+[project.scripts]
+makecontextsimple = "makecontextsimple.__main__:main"
+mks = "makecontextsimple.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Ashish813213/MakeContextSimple"
+Repository = "https://github.com/Ashish813213/MakeContextSimple"
+Issues = "https://github.com/Ashish813213/MakeContextSimple/issues"
+Documentation = "https://github.com/Ashish813213/MakeContextSimple#readme"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/makecontextsimple"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

@@ -1,0 +1,31 @@
+services:
+  convert:
+    build: .
+    volumes:
+      - ./input:/data/input
+      - ./output:/data/output
+    command: >
+      /data/input/document.pdf
+      -o /data/output/document.html
+
+  convert-llm:
+    build: .
+    volumes:
+      - ./input:/data/input
+      - ./output:/data/output
+    command: >
+      /data/input/document.pdf
+      --llm
+      -o /data/output/document_llm.html
+
+  batch:
+    build: .
+    volumes:
+      - ./input:/data/input
+      - ./output:/data/output
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "for f in /data/input/*.pdf; do
+        echo \"Converting $$f...\";
+        makecontextsimple \"$$f\" -o \"/data/output/$$(basename \"$$f\" .pdf).html\";
+      done"
